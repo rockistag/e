@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://dr5qlhwnmeyr6"]
+
+[ext_resource type="PackedScene" uid="uid://bbwp140ewqj0d" path="res://models/Model3.blend" id="1_q66mt"]
+
+[node name="Model3" instance=ExtResource("1_q66mt")]
+
+[node name="Light" parent="." index="1"]
+visible = false
+
+[node name="Light_001" parent="." index="2"]
+visible = false

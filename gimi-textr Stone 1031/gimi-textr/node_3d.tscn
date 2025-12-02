@@ -1,0 +1,240 @@
+[gd_scene load_steps=19 format=3 uid="uid://ccsj71f6e2l0a"]
+
+[ext_resource type="Script" uid="uid://6wqrshrm55my" path="res://enemyai.gd" id="1_4arys"]
+[ext_resource type="Script" uid="uid://dlfyjscboumde" path="res://CharacterBody3D.gd" id="1_a202f"]
+[ext_resource type="Script" uid="uid://rhbq138abol0" path="res://control.gd" id="2_a0tk4"]
+[ext_resource type="Script" uid="uid://dey3n2i10k8sv" path="res://crosshair.gd" id="2_noarx"]
+[ext_resource type="Texture2D" uid="uid://sdllbw0bgpcn" path="res://barback.png" id="4_i5arm"]
+[ext_resource type="Texture2D" uid="uid://bjash13n8hmst" path="res://barfront.png" id="5_wc5p8"]
+[ext_resource type="Texture2D" uid="uid://yelxkxktowln" path="res://barinside.png" id="6_jsk3o"]
+[ext_resource type="Texture2D" uid="uid://b1620wauetcfj" path="res://Bullet.png" id="7_jsk3o"]
+[ext_resource type="Texture2D" uid="uid://djsau3vbea24" path="res://dash.png" id="8_4arys"]
+[ext_resource type="PackedScene" uid="uid://b5gfu2iib14rw" path="res://enemy.tscn" id="10_6iypd"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a202f"]
+sky_top_color = Color(0.2022062, 0.24882656, 0.31093556, 1)
+sky_horizon_color = Color(0.25336403, 0.26501912, 0.28054637, 1)
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0.25336403, 0.26501912, 0.28054637, 1)
+
+[sub_resource type="Sky" id="Sky_noarx"]
+sky_material = SubResource("ProceduralSkyMaterial_a202f")
+
+[sub_resource type="Environment" id="Environment_a0tk4"]
+background_mode = 2
+sky = SubResource("Sky_noarx")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_r3fl7"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_jka67"]
+points = PackedVector3Array(-0.12520654, -0.532801, -0.4805069, 0.022783129, 0.4760704, 0.49888408, 0.16971254, 0.5591441, 0.46417162, 0.23105091, -0.8035912, 0.32045516, 0.40741014, 0.651043, -0.24352328, -0.4827893, 0.59484255, 0.082213186, -0.3628679, -0.68231165, 0.2896967, 0.46904355, -0.65452886, -0.06627126, -0.12744367, 0.8427015, -0.33810276, -0.39343542, -0.6839421, -0.24471663, 0.43825462, 0.62330925, 0.20084947, 0.0841477, 0.977454, 0.11479468, -0.06820232, -0.9764576, -0.12927033, 0.20054972, -0.56312895, -0.4514544, -0.18552664, 0.59545326, -0.4534751, -0.27336287, 0.59226835, 0.40775412, -0.0069364863, -0.47682306, 0.49966025, 0.37582088, -0.5886136, 0.31695515, 0.111579016, 0.5630594, -0.48117727, -0.41725034, 0.5278656, -0.27049688, -0.48454633, -0.59697217, -0.06650971, -0.27974695, 0.90856135, 0.05333608, -0.25019687, -0.8807117, 0.20531891, 0.263647, -0.90277094, -0.1273943, 0.29336792, 0.8715263, -0.15719566, 0.3734115, -0.5263189, -0.32824618, 0.4996626, 0.47664148, -0.0068885577, 0.053105574, 0.8750009, 0.32470253, -0.15454252, -0.5908538, 0.4658794, -0.09727988, -0.7823577, -0.39818847, -0.3876489, -0.49817133, 0.31564978, -0.30067965, -0.58799505, -0.38890144)
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_jsk3o"]
+vertices = PackedVector3Array(-19.5, 0.499, -19.5, -19.5, 0.499, 19.5, 19.5, 0.499, 19.5, 19.5, 0.499, -19.5)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_i5arm"]
+size = Vector2(40, 40)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jsk3o"]
+size = Vector3(20, 0.001, 20)
+
+[node name="Practice" type="Node3D"]
+script = ExtResource("1_4arys")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.46906105, 0.8795892, -0.07940044, -0.19906014, 0.19288568, 0.96081793, 0.8604401, -0.43487686, 0.2655658, 0, 11, 45.5)
+shadow_enabled = true
+directional_shadow_max_distance = 1.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_a0tk4")
+
+[node name="Player" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+script = ExtResource("1_a202f")
+
+[node name="JumpTimer" type="Timer" parent="Player"]
+wait_time = 0.1
+one_shot = true
+
+[node name="DashTimer" type="Timer" parent="Player"]
+wait_time = 0.2
+one_shot = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player"]
+visible = false
+mesh = SubResource("CapsuleMesh_r3fl7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+shape = SubResource("ConvexPolygonShape3D_jka67")
+
+[node name="Neck" type="Node3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player/Neck"]
+keep_aspect = 0
+current = true
+
+[node name="pos" type="Node3D" parent="Player/Neck/Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4901161e-08, 0, 0.5)
+
+[node name="Control" type="Control" parent="Player"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("2_a0tk4")
+
+[node name="CenterContainer" type="CenterContainer" parent="Player/Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_noarx")
+
+[node name="Up" type="Line2D" parent="Player/Control/CenterContainer"]
+points = PackedVector2Array(0, -5, 0, -15)
+width = 2.0
+default_color = Color(1, 1, 1, 0.6862745)
+
+[node name="Down" type="Line2D" parent="Player/Control/CenterContainer"]
+points = PackedVector2Array(0, 5, 0, 15)
+width = 2.0
+default_color = Color(1, 1, 1, 0.6862745)
+
+[node name="DashProg" type="TextureProgressBar" parent="Player/Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 4.0
+offset_top = -3.0
+offset_right = 36.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+value = 100.0
+texture_under = ExtResource("4_i5arm")
+texture_over = ExtResource("5_wc5p8")
+texture_progress = ExtResource("6_jsk3o")
+tint_under = Color(1, 1, 1, 0)
+tint_over = Color(1, 1, 1, 0)
+tint_progress = Color(1, 1, 1, 0.6862745)
+
+[node name="ShootProg" type="TextureProgressBar" parent="Player/Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -36.0
+offset_top = -3.0
+offset_right = -4.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+value = 100.0
+fill_mode = 1
+texture_under = ExtResource("4_i5arm")
+texture_over = ExtResource("5_wc5p8")
+texture_progress = ExtResource("6_jsk3o")
+tint_under = Color(1, 1, 1, 0)
+tint_over = Color(1, 1, 1, 0)
+tint_progress = Color(1, 1, 1, 0.6862745)
+
+[node name="DashProgT" type="Timer" parent="Player/Control"]
+wait_time = 0.1
+autostart = true
+
+[node name="ShootProgT" type="Timer" parent="Player/Control"]
+wait_time = 0.1
+autostart = true
+
+[node name="Bullet" type="Sprite2D" parent="Player/Control"]
+self_modulate = Color(1, 1, 1, 0.6862745)
+position = Vector2(563, 334)
+rotation = -1.5707964
+scale = Vector2(0.5, 0.49999997)
+texture = ExtResource("7_jsk3o")
+
+[node name="Dash" type="Sprite2D" parent="Player/Control"]
+modulate = Color(1, 1, 1, 0.6862745)
+position = Vector2(589, 334)
+rotation = 1.5707964
+scale = Vector2(0.49375027, 0.4937503)
+texture = ExtResource("8_4arys")
+
+[node name="ResPoint" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3000001, 0)
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_jsk3o")
+
+[node name="Floor" type="MeshInstance3D" parent="NavigationRegion3D"]
+mesh = SubResource("PlaneMesh_i5arm")
+skeleton = NodePath("../..")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/Floor"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Floor/StaticBody3D"]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 0.09999943, -0.00049999356, 0.10000038)
+shape = SubResource("BoxShape3D_jsk3o")
+
+[node name="Wall" type="MeshInstance3D" parent="NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 0.15999998, 0, -1, -6.993821e-09, 0, 3.1000004, 19.800001)
+mesh = SubResource("PlaneMesh_i5arm")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/Wall"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Wall/StaticBody3D"]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 0.09999943, -0.00049999356, 0.10000038)
+shape = SubResource("BoxShape3D_jsk3o")
+
+[node name="Enemy" parent="." instance=ExtResource("10_6iypd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.4, 1.2, 0)
+health = 6
+SPEED = 12
+
+[node name="Wall" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.19283628, -0.7660444, -5.357577e-09, -6.3527474e-23, -4.371138e-08, 0.15999997, -0.22981332, -0.6427876, -4.4955413e-09, 0, 2.0000005, 6.7000003)
+mesh = SubResource("PlaneMesh_i5arm")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Wall"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall/StaticBody3D"]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 0.09999943, -0.00049999356, 0.10000038)
+shape = SubResource("BoxShape3D_jsk3o")
+
+[node name="Wall2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.28190777, 0.34202003, 2.3920268e-09, -4.082305e-16, -4.3711378e-08, 0.15999995, 0.10260601, 0.9396925, 6.572041e-09, -7.4, 2.0000005, -11)
+mesh = SubResource("PlaneMesh_i5arm")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Wall2"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall2/StaticBody3D"]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 0.09999943, -0.00049999356, 0.10000038)
+shape = SubResource("BoxShape3D_jsk3o")
+
+[node name="Enemy2" parent="." instance=ExtResource("10_6iypd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.599999, 1.2, -11.400001)
+health = 6
+SPEED = 12
+
+[connection signal="timeout" from="Player/DashTimer" to="Player" method="_on_dash_timer_timeout"]
+[connection signal="timeout" from="Player/DashTimer" to="Player/Control" method="_on_dash_timer_timeout"]
+[connection signal="timeout" from="Player/Control/DashProgT" to="Player/Control" method="_on_dash_prog_t_timeout"]
+[connection signal="timeout" from="Player/Control/ShootProgT" to="Player/Control" method="_on_shoot_prog_t_timeout"]
